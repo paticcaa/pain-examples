@@ -1,7 +1,0 @@
-# Pain uses Bazel 8.8.2's native rule and has no direct @rules_cc dependency.
-cc_binary(
-    name = "open_stream",
-    srcs = ["open_stream.cc"],
-    # Pain is the main repository for this build.
-    deps = ["@@//src/pain:pain_core"],
-)

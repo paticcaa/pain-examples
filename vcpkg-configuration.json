@@ -1,0 +1,11 @@
+{
+  "overlay-ports": [ "ports" ],
+  "registries": [
+    {
+      "kind": "git",
+      "repository": "https://github.com/paticcaa/vcpkg-registry.git",
+      "baseline": "281f2b3c058dd0c606e2698fd7c491b1175c69b1",
+      "packages": [ "opentelemetry-cpp", "uuid-v4" ]
+    }
+  ]
+}
