@@ -6,7 +6,7 @@
 
 ## Build
 
-Use Linux x86-64 with AVX2, GCC 13 or newer, CMake 3.25+, Ninja and [vcpkg](https://github.com/microsoft/vcpkg). The first build needs network access. See the [CI workflow](.github/workflows/linux.yml) for the Ubuntu build tools.
+Use Linux x86-64 with AVX2, GCC 13 or newer, CMake 3.25+, Ninja and [vcpkg](https://github.com/microsoft/vcpkg). The first build needs network access and uses flex and bison to build Thrift. See the [CI workflow](.github/workflows/linux.yml) for the Ubuntu build tools.
 
 Clone just this repository and run these commands from its root.
 

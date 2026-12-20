@@ -6,7 +6,7 @@
 
 ## 构建
 
-准备支持 AVX2 的 Linux x86-64 主机、GCC 13 或更新版本、CMake 3.25+、Ninja 和 [vcpkg](https://github.com/microsoft/vcpkg)。首次构建需要联网。Ubuntu 依赖清单见 [CI 配置](.github/workflows/linux.yml)。
+准备支持 AVX2 的 Linux x86-64 主机、GCC 13 或更新版本、CMake 3.25+、Ninja 和 [vcpkg](https://github.com/microsoft/vcpkg)。首次构建需要联网，编译 Thrift 还需安装 flex 和 bison。Ubuntu 依赖清单见 [CI 配置](.github/workflows/linux.yml)。
 
 只需克隆本仓库。在仓库根目录执行以下命令。
 

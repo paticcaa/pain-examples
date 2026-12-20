@@ -25,7 +25,7 @@ jobs:
           git clone --quiet https://github.com/microsoft/vcpkg.git "$RUNNER_TEMP/vcpkg"
           git -C "$RUNNER_TEMP/vcpkg" checkout --quiet --detach "$(jq -r '."builtin-baseline"' vcpkg.json)"
           "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
-      - uses: actions/cache@v4
+      - uses: actions/cache@v6
         with:
           path: ~/.cache/vcpkg/archives
           key: vcpkg-ubuntu24-release-${{ hashFiles('vcpkg*.json', 'ports/**') }}
