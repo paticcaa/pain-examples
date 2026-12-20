@@ -1,0 +1,46 @@
+name: Linux
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Install build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build pkg-config autoconf autoconf-archive automake libtool \
+            libltdl-dev flex bison nasm
+          git clone --quiet https://github.com/microsoft/vcpkg.git "$RUNNER_TEMP/vcpkg"
+          git -C "$RUNNER_TEMP/vcpkg" checkout --quiet --detach "$(jq -r '."builtin-baseline"' vcpkg.json)"
+          "$RUNNER_TEMP/vcpkg/bootstrap-vcpkg.sh" -disableMetrics
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/vcpkg/archives
+          key: vcpkg-ubuntu24-release-${{ hashFiles('vcpkg*.json', 'ports/**') }}
+          restore-keys: vcpkg-ubuntu24-release-
+      - name: Build open_stream
+        run: |
+          cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$RUNNER_TEMP/vcpkg/scripts/buildsystems/vcpkg.cmake" \
+            -DVCPKG_TARGET_TRIPLET=x64-linux-release \
+            -DVCPKG_HOST_TRIPLET=x64-linux-release \
+            -DVCPKG_INSTALL_OPTIONS=--clean-after-build
+          cmake --build build
+      - name: Check command-line usage without a cluster
+        run: |
+          status=0
+          ./build/open_stream 2>usage.txt || status=$?
+          test "$status" -eq 2
+          grep -F 'Usage: open_stream' usage.txt
