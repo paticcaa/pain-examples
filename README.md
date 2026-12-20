@@ -18,7 +18,7 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build build
 ```
 
-The [manifest](vcpkg.json) depends only on `pain`. The [vcpkg configuration](vcpkg-configuration.json) registers the bundled `ports` directory as an overlay. Until the first SDK release, [`ports/pain`](ports/pain/portfile.cmake) downloads a [pinned Pain commit](https://github.com/paticcaa/pain/commit/811d204cadf065109b3d226c8867010df7d3dcaa), verifies its SHA512 digest and builds only the SDK. The project registry supplies `opentelemetry-cpp` and `uuid-v4`. The remaining dependencies come from Microsoft.
+The [manifest](vcpkg.json) depends only on `pain`. The [vcpkg configuration](vcpkg-configuration.json) registers the bundled `ports` directory as an overlay. Until the first SDK release, [`ports/pain`](ports/pain/portfile.cmake) downloads a [pinned Pain commit](https://github.com/paticcaa/pain/commit/cef62a9eaceadc041f8d2f8e72aa2f7913e04cec), verifies its SHA512 digest and builds only the SDK. The project registry supplies `opentelemetry-cpp` and `uuid-v4`. The remaining dependencies come from Microsoft.
 
 In your own project, link `pain::pain` as in [CMakeLists.txt](CMakeLists.txt) and include `<pain/pain.h>` in your source. The target supplies C++23, AVX2 and the link dependencies.
 

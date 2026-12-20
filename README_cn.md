@@ -18,7 +18,7 @@ cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
 cmake --build build
 ```
 
-[`vcpkg.json`](vcpkg.json) 只声明 `pain`。[`vcpkg-configuration.json`](vcpkg-configuration.json) 把仓库内的 `ports` 注册为 overlay。SDK 正式发版前，[`ports/pain`](ports/pain/portfile.cmake) 自动下载 [Pain 的固定提交](https://github.com/paticcaa/pain/commit/811d204cadf065109b3d226c8867010df7d3dcaa)，校验 SHA512 并仅构建 SDK。项目 registry 提供 `opentelemetry-cpp` 和 `uuid-v4`，其余依赖由微软官方 registry 提供。
+[`vcpkg.json`](vcpkg.json) 只声明 `pain`。[`vcpkg-configuration.json`](vcpkg-configuration.json) 把仓库内的 `ports` 注册为 overlay。SDK 正式发版前，[`ports/pain`](ports/pain/portfile.cmake) 自动下载 [Pain 的固定提交](https://github.com/paticcaa/pain/commit/cef62a9eaceadc041f8d2f8e72aa2f7913e04cec)，校验 SHA512 并仅构建 SDK。项目 registry 提供 `opentelemetry-cpp` 和 `uuid-v4`，其余依赖由微软官方 registry 提供。
 
 自己的 CMake 项目可以像 [CMakeLists.txt](CMakeLists.txt) 一样链接 `pain::pain`，然后在源码中包含 `<pain/pain.h>`。目标会传递 C++23、AVX2 和所需的依赖。
 
